@@ -114,7 +114,7 @@ input[type=date]{min-height:46px}
     <div class="tile"><div class="l">Inclinazione</div><div class="v" id="bI" style="font-size:30px">0%</div></div>
     <div class="tile"><div class="l">Calorie stimate</div><div class="v" id="bK" style="font-size:30px">0</div></div>
   </div>
-  <div class="muted" id="bErr" style="margin-bottom:10px;word-break:break-word">Versione 2</div>
+  <div class="muted" id="bErr" style="margin-bottom:10px;word-break:break-word">Versione 3</div>
   <label for="bW">Il tuo peso (kg)</label><input id="bW" inputmode="decimal" placeholder="es. 75" style="margin-bottom:12px">
   <div class="btns"><button class="btn" id="bCon" type="button">Collega tapis</button><button class="btn sec" id="bEnd" type="button">Termina e salva</button></div>
 </section>
@@ -581,7 +581,7 @@ $('bCon').onclick=async()=>{
     dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0x1826]});
     dev.addEventListener('gattserverdisconnected',retry);
     await link();
-  }catch(e){$('bSt').textContent='non collegato';$('bErr').textContent='Errore (versione 2): '+((e&&(e.name+' '+e.message))||e);toast('Collegamento non riuscito');}
+  }catch(e){$('bSt').textContent='non collegato';$('bErr').textContent='Errore (versione 3): '+(typeof e==='string'?e:(e&&e.message)||JSON.stringify(e)||String(e))+' ['+typeof e+']';toast('Collegamento non riuscito');}
 };
 $('bEnd').onclick=()=>{if(ses.km<0.05){toast('Ancora troppo poco da salvare');return;}endSession();};
 show(0,0);
