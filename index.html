@@ -114,7 +114,7 @@ input[type=date]{min-height:46px}
     <div class="tile"><div class="l">Inclinazione</div><div class="v" id="bI" style="font-size:30px">0%</div></div>
     <div class="tile"><div class="l">Calorie stimate</div><div class="v" id="bK" style="font-size:30px">0</div></div>
   </div>
-  <div class="muted" id="bErr" style="margin-bottom:10px;word-break:break-word">Versione 3</div>
+  <div class="muted" id="bErr" style="margin-bottom:10px;word-break:break-word">Versione 4</div>
   <label for="bW">Il tuo peso (kg)</label><input id="bW" inputmode="decimal" placeholder="es. 75" style="margin-bottom:12px">
   <div class="btns"><button class="btn" id="bCon" type="button">Collega tapis</button><button class="btn sec" id="bEnd" type="button">Termina e salva</button></div>
 </section>
@@ -563,7 +563,7 @@ function endSession(){
 async function link(){
   $('bSt').textContent='collegamento…';$('bErr').textContent='';
   const srv=await dev.gatt.connect();
-  const c=await (await srv.getPrimaryService(0x1826)).getCharacteristic(0x2acd);
+  const c=await (await srv.getPrimaryService('00001826-0000-1000-8000-00805f9b34fb')).getCharacteristic('00002acd-0000-1000-8000-00805f9b34fb');
   c.addEventListener('characteristicvaluechanged',onData);
   await c.startNotifications();
   $('bSt').textContent='collegato, premi Start';
@@ -578,10 +578,10 @@ $('bCon').onclick=async()=>{
   if(!navigator.bluetooth){toast('Apri questa pagina con Bluefy');return;}
   try{
     if(dev){dev.removeEventListener('gattserverdisconnected',retry);dev.gatt.disconnect();}
-    dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0x1826]});
+    dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['00001826-0000-1000-8000-00805f9b34fb']});
     dev.addEventListener('gattserverdisconnected',retry);
     await link();
-  }catch(e){$('bSt').textContent='non collegato';$('bErr').textContent='Errore (versione 3): '+(typeof e==='string'?e:(e&&e.message)||JSON.stringify(e)||String(e))+' ['+typeof e+']';toast('Collegamento non riuscito');}
+  }catch(e){$('bSt').textContent='non collegato';$('bErr').textContent='Errore (versione 4): '+(typeof e==='string'?e:(e&&e.message)||JSON.stringify(e)||String(e))+' ['+typeof e+']';toast('Collegamento non riuscito');}
 };
 $('bEnd').onclick=()=>{if(ses.km<0.05){toast('Ancora troppo poco da salvare');return;}endSession();};
 show(0,0);
